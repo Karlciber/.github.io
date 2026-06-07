@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos | Security Researcher</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0e1a;--bg2:#0f1526;--bg3:#151d35;
+    --accent:#00ff88;--accent2:#00bfff;--accent3:#7b61ff;
+    --text:#e2e8f0;--muted:#8892a4;--border:#1e2d4a;
+    --card:#111827;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Courier New',monospace;overflow-x:hidden}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,14,26,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:100;padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{color:var(--accent);font-size:1rem;font-weight:700;letter-spacing:2px}
+  .logo span{color:var(--muted)}
+  .nav-links{display:flex;gap:1.5rem;list-style:none}
+  .nav-links a{color:var(--muted);font-size:.8rem;letter-spacing:1px;transition:color .2s}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;max-width:100%;background:var(--bg)}
+  .hero-inner{max-width:1100px;margin:0 auto;padding:0 2rem;width:100%}
+  .hero-tag{color:var(--accent);font-size:.8rem;letter-spacing:3px;margin-bottom:1rem}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:1rem;letter-spacing:-1px}
+  .hero h1 .name{color:#fff}
+  .hero h1 .role{color:var(--accent)}
+  .hero-sub{color:var(--muted);font-size:.95rem;max-width:520px;line-height:1.8;margin-bottom:2rem;font-family:sans-serif}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#0a0e1a;padding:.65rem 1.5rem;border-radius:4px;font-weight:700;font-size:.85rem;letter-spacing:1px;transition:opacity .2s}
+  .btn-primary:hover{opacity:.85;text-decoration:none}
+  .btn-outline{border:1px solid var(--accent2);color:var(--accent2);padding:.65rem 1.5rem;border-radius:4px;font-size:.85rem;letter-spacing:1px;transition:all .2s}
+  .btn-outline:hover{background:var(--accent2);color:#0a0e1a;text-decoration:none}
+  .terminal{margin-top:3rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.25rem;max-width:500px;font-size:.8rem}
+  .terminal-bar{display:flex;gap:6px;margin-bottom:.75rem}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+  .t-line{line-height:1.9;color:var(--muted)}
+  .t-line .cmd{color:var(--accent)}
+  .t-line .out{color:var(--accent2)}
+  .t-cursor{display:inline-block;width:8px;height:1em;background:var(--accent);animation:blink 1s infinite;vertical-align:text-bottom}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+  /* SOBRE MÍ */
+  .section-title{font-size:.75rem;letter-spacing:4px;color:var(--accent);margin-bottom:.5rem}
+  .section-h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:2rem;color:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .about-text{color:var(--muted);line-height:1.9;font-family:sans-serif;font-size:.95rem}
+  .about-text p{margin-bottom:1rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center}
+  .stat-num{font-size:1.8rem;font-weight:700;color:var(--accent)}
+  .stat-label{font-size:.75rem;color:var(--muted);margin-top:.25rem;font-family:sans-serif}
+
+  /* HABILIDADES */
+  #skills{background:var(--bg2)}
+  #skills section{padding:5rem 2rem}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .skill-cat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem}
+  .skill-cat-title{color:var(--accent2);font-size:.8rem;letter-spacing:2px;margin-bottom:1rem}
+  .skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+  .skill-tag{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.3rem .75rem;border-radius:4px;font-size:.78rem;transition:border-color .2s}
+  .skill-tag:hover{border-color:var(--accent)}
+
+  /* PROYECTOS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem;transition:border-color .3s,transform .2s;display:flex;flex-direction:column}
+  .project-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+  .proj-icon{font-size:1.4rem}
+  .proj-links{display:flex;gap:.5rem}
+  .proj-link{color:var(--muted);font-size:.85rem;transition:color .2s;text-decoration:none}
+  .proj-link:hover{color:var(--accent)}
+  .proj-title{font-size:1rem;font-weight:700;margin-bottom:.5rem;color:#fff}
+  .proj-desc{color:var(--muted);font-size:.85rem;line-height:1.7;font-family:sans-serif;flex:1}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .proj-tag{background:rgba(0,255,136,.08);color:var(--accent);border:1px solid rgba(0,255,136,.2);padding:.2rem .6rem;border-radius:4px;font-size:.72rem}
+
+  /* CERTIFICACIONES */
+  #certs{background:var(--bg2)}
+  #certs section{padding:5rem 2rem}
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color .2s}
+  .cert-card:hover{border-color:var(--accent2)}
+  .cert-icon{font-size:1.5rem;flex-shrink:0}
+  .cert-name{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+  .cert-issuer{font-size:.78rem;color:var(--muted);font-family:sans-serif}
+  .cert-year{font-size:.72rem;color:var(--accent2);margin-top:.25rem}
+
+  /* CONTACTO */
+  .contact-inner{max-width:600px}
+  .contact-text{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-family:sans-serif}
+  .contact-links{display:flex;flex-wrap:wrap;gap:1rem}
+  .contact-link{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);color:var(--text);padding:.65rem 1.25rem;border-radius:6px;font-size:.85rem;transition:border-color .2s,color .2s;text-decoration:none}
+  .contact-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .contact-icon{font-size:1rem}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.78rem}
+  footer span{color:var(--accent)}
+
+  @media(max-width:700px){
+    .about-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">CAP<span>:</span>\<span>redteam</span>&gt;<span style="color:var(--accent)">_</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">./sobre-mi</a></li>
+      <li><a href="#skills">./habilidades</a></li>
+      <li><a href="#projects">./proyectos</a></li>
+      <li><a href="#certs">./certificaciones</a></li>
+      <li><a href="#contact">./contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">// RED TEAM · ETHICAL HACKING · OFFENSIVE SECURITY</p>
+    <h1><span class="name">Carlos Augusto<br>Pinzón</span><br><span class="role">Red Team.<br>Ethical Hacker.</span></h1>
+    <p class="hero-sub">Ingeniero de Sistemas especialista en ciberseguridad ofensiva con enfoque en Red Team y Ethical Hacking. Apasionado por encontrar vulnerabilidades antes que los atacantes.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Ver proyectos</a>
+      <a href="#contact" class="btn-outline">Contactar</a>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+      <div class="t-line"><span class="cmd">$ whoami</span></div>
+      <div class="t-line"><span class="out">carlos@kali</span> — security researcher</div>
+      <div class="t-line"><span class="cmd">$ nmap -sV --script vuln target.local</span></div>
+      <div class="t-line"><span class="out">Starting Nmap 7.94...</span></div>
+      <div class="t-line"><span class="out">Host: 192.168.1.1 — [3 vulns found]</span></div>
+      <div class="t-line"><span class="cmd">$ <span class="t-cursor"></span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<div id="about">
+  <section>
+    <p class="section-title">// 01. SOBRE MÍ</p>
+    <h2 class="section-h2">Un poco sobre mí</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>Soy <strong style="color:#fff">Carlos Augusto Pinzón</strong>, Ingeniero de Sistemas especialista en ciberseguridad ofensiva, basado en <strong style="color:#fff">Bucaramanga, Colombia</strong>. Mi enfoque profesional está orientado a operaciones de <strong style="color:var(--accent)">Red Team</strong> y <strong style="color:var(--accent)">Ethical Hacking</strong>.</p>
+          <p>Cuento con experiencia práctica en seguridad informática, utilizando herramientas como Wireshark, Nmap, Gobuster, Nuclei y Metasploit sobre entornos <strong style="color:var(--accent)">Kali Linux</strong>. Me especializo en identificar y explotar vulnerabilidades de forma controlada y ética.</p>
+          <p>Mi objetivo es contribuir a la seguridad de organizaciones simulando adversarios reales, anticipando ataques y fortaleciendo la postura de seguridad desde adentro.</p>
+        </div>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Herramientas dominadas</div></div>
+          <div class="stat-card"><div class="stat-num">CTF</div><div class="stat-label">Competidor activo</div></div>
+          <div class="stat-card"><div class="stat-num">Red</div><div class="stat-label">Análisis de tráfico</div></div>
+          <div class="stat-card"><div class="stat-num">Labs</div><div class="stat-label">Entornos controlados</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- HABILIDADES -->
+<div id="skills">
+  <section>
+    <p class="section-title">// 02. HABILIDADES</p>
+    <h2 class="section-h2">Stack técnico</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-title">HERRAMIENTAS OFENSIVAS</div>
+        <ul class="skill-list">
+          <li class="skill-tag">Nmap</li><li class="skill-tag">Metasploit</li><li class="skill-tag">Gobuster</li>
+          <li class="skill-tag">Feroxbuster</li><li class="skill-tag">Nuclei</li><li class="skill-tag">Hydra</li>
+          <li class="skill-tag">Burp Suite</li><li class="skill-tag">SQLmap</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">ANÁLISIS & DEFENSA</div>
+        <ul class="skill-list">
+          <li class="skill-tag">Wireshark</li><li class="skill-tag">tcpdump</li><li class="skill-tag">testssl.sh</li>
+          <li class="skill-tag">ssh-audit</li><li class="skill-tag">Snort</li><li class="skill-tag">OSINT</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">SISTEMAS & REDES</div>
+        <ul class="skill-list">
+          <li class="skill-tag">Kali Linux</li><li class="skill-tag">VirtualBox</li><li class="skill-tag">TCP/IP</li>
+          <li class="skill-tag">DNS / HTTP</li><li class="skill-tag">TLS / QUIC</li><li class="skill-tag">Bash</li>
+          <li class="skill-tag">Python</li><li class="skill-tag">Windows</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROYECTOS -->
+<div id="projects">
+  <section>
+    <p class="section-title">// 03. PROYECTOS</p>
+    <h2 class="section-h2">Proyectos destacados</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="proj-header">
+          <span class="proj-icon">🔍</span>
+          <div class="proj-links"><a href="#" class="proj-link">GitHub ↗</a></div>
+        </div>
+        <div class="proj-title">Network Traffic Analyzer</div>
+        <div class="proj-desc">Análisis de tráfico capturado con Wireshark. Filtrado de protocolos QUIC/HTTP3, TLS y CDN. Identificación de patrones anómalos y posibles fugas de información.</div>
+        <div class="proj-tags"><span class="proj-tag">Wireshark</span><span class="proj-tag">QUIC</span><span class="proj-tag">TLS</span><span class="proj-tag">Python</span></div>
+      </div>
+      <div class="project-card">
+        <div class="proj-header">
+          <span class="proj-icon">🗺️</span>
+          <div class="proj-links"><a href="#" class="proj-link">GitHub ↗</a></div>
+        </div>
+        <div class="proj-title">Attack Surface Recon</div>
+        <div class="proj-desc">Metodología de reconocimiento pasivo y activo usando Nmap, Gobuster y Nuclei. Identificación de servicios expuestos, directorios ocultos y vulnerabilidades conocidas.</div>
+        <div class="proj-tags"><span class="proj-tag">Nmap</span><span class="proj-tag">Gobuster</span><span class="proj-tag">Nuclei</span><span class="proj-tag">OSINT</span></div>
+      </div>
+      <div class="project-card">
+        <div class="proj-header">
+          <span class="proj-icon">🔐</span>
+          <div class="proj-links"><a href="#" class="proj-link">GitHub ↗</a></div>
+        </div>
+        <div class="proj-title">SSL/SSH Hardening Audit</div>
+        <div class="proj-desc">Auditoría de configuraciones TLS/SSL con testssl.sh y revisión de configuraciones SSH con ssh-audit. Reporte de hallazgos y recomendaciones de hardening.</div>
+        <div class="proj-tags"><span class="proj-tag">testssl.sh</span><span class="proj-tag">ssh-audit</span><span class="proj-tag">Hardening</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CERTIFICACIONES -->
+<div id="certs">
+  <section>
+    <p class="section-title">// 04. CERTIFICACIONES & EDUCACIÓN</p>
+    <h2 class="section-h2">Formación y logros</h2>
+    <div class="certs-grid">
+      <div class="cert-card" style="border-color:var(--accent);grid-column:span 2">
+        <div class="cert-icon">🛡️</div>
+        <div>
+          <div class="cert-name">Fortinet Certified Associate — Cybersecurity (FCA)</div>
+          <div class="cert-issuer">Fortinet · Verifica el manejo de operaciones en FortiGate y fundamentos de ciberseguridad.</div>
+          <div class="cert-year"><a href="https://www.credly.com/badges/986fb641-b933-4dff-b19c-59f11226e209/public_url" style="color:var(--accent2);font-size:.72rem" target="_blank">Ver credencial en Credly ↗</a></div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎯</div>
+        <div>
+          <div class="cert-name">Próxima certificación</div>
+          <div class="cert-issuer">eJPT / CEH / OSCP</div>
+          <div class="cert-year">En progreso</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🐍</div>
+        <div>
+          <div class="cert-name">Python for Security</div>
+          <div class="cert-issuer">Autoformación práctica</div>
+          <div class="cert-year">2024 – presente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACTO -->
+<div id="contact">
+  <section>
+    <p class="section-title">// 05. CONTACTO</p>
+    <h2 class="section-h2">Trabajemos juntos</h2>
+    <div class="contact-inner">
+      <p class="contact-text">¿Tienes un proyecto de seguridad, una auditoría pendiente o simplemente quieres conectar? Estoy disponible para colaboraciones, oportunidades laborales y discusiones técnicas.</p>
+      <div class="contact-links">
+        <a href="mailto:litus1564@gmail.com" class="contact-link"><span class="contact-icon">✉️</span> Email</a>
+        <a href="https://github.com/Karlciber/Proyectos-Ciberseguridad" class="contact-link"><span class="contact-icon">🐙</span> GitHub</a>
+        <a href="https://www.linkedin.com/in/carlos-pinzón-rivera-992b1b88" class="contact-link"><span class="contact-icon">💼</span> LinkedIn</a>
+        <a href="https://tryhackme.com/" class="contact-link"><span class="contact-icon">🎯</span> TryHackMe</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Diseñado y construido por <span>Carlos Augusto Pinzón</span> · Bucaramanga, Colombia · 2025</p>
+  <p style="margin-top:.5rem;color:#3a4a6a;font-size:.72rem">// stay curious. stay ethical.</p>
+</footer>
+
+</body>
+</html>
+
